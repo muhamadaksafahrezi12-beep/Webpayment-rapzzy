@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAPZZXY PAYMENT | Elegant Gateway</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 20% 30%, #0b1120, #03060f);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* efek bintang / ornamen biar rame */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 20px 30px, #ffffff30, rgba(0,0,0,0)),
+                              radial-gradient(1px 1px at 80px 150px, #ffe6b070, rgba(0,0,0,0));
+            background-size: 200px 200px, 150px 150px;
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .payment-container {
+            max-width: 1350px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header utama dengan efek neon */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-name {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #FFE6B0, #FFB347, #ff7e30);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255, 180, 70, 0.3);
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .brand-name i {
+            background: none;
+            color: #ffb347;
+            text-shadow: 0 0 5px #ffa500;
+            font-size: 2.6rem;
+        }
+
+        .tagline {
+            color: #a5bbdd;
+            font-weight: 400;
+            margin-top: 0.5rem;
+            letter-spacing: 0.3px;
+            font-size: 0.95rem;
+            background: #ffffff0a;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* deskripsi */
+        .desc-elegant {
+            text-align: center;
+            color: #8fa0c2;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Grid kartu metode */
+        .methods-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        /* kartu premium glow subtle */
+        .payment-card {
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            width: 300px;
+            padding: 1.6rem 1.5rem 1.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 200, 100, 0.2);
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 180, 70, 0.6);
+            box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,190,80,0.2);
+            background: rgba(22, 32, 55, 0.85);
+        }
+
+        .brand-logo {
+            height: 55px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .brand-logo img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+        }
+
+        .gopay-logo-img, .dana-logo-img, .seabank-logo-img {
+            transition: 0.2s;
+        }
+
+        .payment-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 0.2rem 0 0.9rem;
+            background: linear-gradient(135deg, #F3E6C2, #FFDEA5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .detail-info {
+            border-top: 1px solid rgba(255, 215, 140, 0.2);
+            margin-top: 0.7rem;
+            padding-top: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.88rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: #b7c7e5;
+            letter-spacing: -0.2px;
+        }
+
+        .info-value {
+            font-weight: 700;
+            background: #0a1120cc;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.85rem;
+            color: #FFDEB3;
+            border: 0.5px solid rgba(255, 200, 100, 0.3);
+        }
+
+        .copy-btn {
+            background: #2d3a5e30;
+            border: none;
+            color: #FFCF8A;
+            font-size: 0.7rem;
+            margin-left: 0.3rem;
+            cursor: pointer;
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #e2a53840;
+            color: #FFE0A3;
+        }
+
+        .badge-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            background: #21305580;
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            margin-top: 0.8rem;
+            color: #ffda9e;
+        }
+
+        /* CS & TELEGRAM SECTION - RAMEE */
+        .contact-social {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cs-card, .telegram-card {
+            background: rgba(10, 18, 32, 0.8);
+            backdrop-filter: blur(6px);
+            border-radius: 1.8rem;
+            padding: 1rem 1.8rem;
+            min-width: 240px;
+            text-align: center;
+            border: 1px solid rgba(255, 180, 80, 0.3);
+            transition: all 0.2s;
+        }
+
+        .cs-card:hover, .telegram-card:hover {
+            border-color: #ffb347;
+            background: rgba(20, 32, 55, 0.9);
+        }
+
+        .cs-card i, .telegram-card i {
+            font-size: 1.8rem;
+            background: #191e2e;
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .cs-card .cs-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: monospace;
+            margin-top: 0.5rem;
+            display: inline-block;
+            background: #0f1627;
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            color: #FFDEAD;
+        }
+
+        .telegram-card .telegram-user {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-top: 0.4rem;
+            display: inline-block;
+            background: #14202e;
+            padding: 0.2rem 1.1rem;
+            border-radius: 50px;
+            color: #88c0ff;
+        }
+
+        .telegram-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .small-note-cs {
+            font-size: 0.7rem;
+            color: #8d9dc0;
+            margin-top: 0.5rem;
+        }
+
+        .attribution {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6882a8;
+            margin-top: 2rem;
+            border-top: 1px dashed #2e3a55;
+            padding-top: 1rem;
+        }
+
+        /* Toast */
+        .toast-custom {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1e2a44f2;
+            backdrop-filter: blur(12px);
+            color: #FFF3DF;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 1200;
+            border: 1px solid #ffb34760;
+        }
+
+        .toast-custom.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        @media (max-width: 780px) {
+            .brand-name {
+                font-size: 2.3rem;
+            }
+            .payment-card {
+                width: 100%;
+                max-width: 330px;
+            }
+            .contact-social {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="payment-container">
+    <div class="brand-header">
+        <div class="brand-name">
+            <i class="fas fa-crown"></i> 
+            RAPZZXY PAYMENT
+            <i class="fas fa-bolt"></i>
+        </div>
+        <div class="tagline">
+            <i class="fas fa-shield-alt"></i> Premium transaction • Trusted & Instant
+        </div>
+        <div class="desc-elegant">
+            ⚡ Bayar mudah dengan metode favorit | 24/7 Support
+        </div>
+    </div>
+
+    <div class="methods-grid">
+        <!-- DANA premium -->
+        <div class="payment-card">
+            <div class="brand-logo">
+                <img class="dana-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/DANA_logo.svg/256px-DANA_logo.svg.png" 
+                     alt="DANA" 
+                     onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/dana.png';">
+            </div>
+            <h3>DANA</h3>
+            <div class="detail-info">
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-mobile-alt"></i> NOMOR DANA</span>
+                    <span class="info-value" id="danaNum">0812345678</span>
+                    <button class="copy-btn" data-copy="danaNum"><i class="far fa-copy"></i> salin</button>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-user-circle"></i> ATAS NAMA</span>
+                    <span class="info-value">TESTING</span>
+                </div>
+            </div>
+            <div class="badge-verified"><i class="fas fa-check-circle"></i> Verified Partner</div>
+        </div>
+
+        <!-- GOPAY -->
+        <div class="payment-card">
+            <div class="brand-logo">
+                <img class="gopay-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/GoPay_logo.svg/256px-GoPay_logo.svg.png"
+                     alt="GoPay"
+                     onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/10147/10147728.png';">
+            </div>
+            <h3>GoPay</h3>
+            <div class="detail-info">
+                <div class="info-row">
+                    <span class="info-label"><i class="fab fa-google-pay"></i> NOMOR GOPAY</span>
+                    <span class="info-value" id="gopayNum">0812345678</span>
+                    <button class="copy-btn" data-copy="gopayNum"><i class="far fa-copy"></i> salin</button>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-user-tag"></i> ATAS NAMA</span>
+                    <span class="info-value">TESTING</span>
+                </div>
+            </div>
+            <div class="badge-verified"><i class="fas fa-star"></i> Premium Account</div>
+        </div>
+
+        <!-- SEABANK -->
+        <div class="payment-card">
+            <div class="brand-logo">
+                <img class="seabank-logo-img" src="https://seeklogo.com/images/S/sea-bank-logo-6D94C58BBD-seeklogo.com.png"
+                     alt="SeaBank"
+                     onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/3631/3631473.png';">
+            </div>
+            <h3>SeaBank</h3>
+            <div class="detail-info">
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-building-columns"></i> NOMOR SEABANK</span>
+                    <span class="info-value" id="seabankNum">0812345678</span>
+                    <button class="copy-btn" data-copy="seabankNum"><i class="far fa-copy"></i> salin</button>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-id-card"></i> ATAS NAMA</span>
+                    <span class="info-value">TESTING</span>
+                </div>
+            </div>
+            <div class="badge-verified"><i class="fas fa-landmark"></i> Digital Banking</div>
+        </div>
+    </div>
+
+    <!-- Sosial + CS: RAME DENGAN TELEGRAM REAL -->
+    <div class="contact-social">
+        <div class="cs-card">
+            <i class="fas fa-headset" style="color:#FFC268;"></i>
+            <h4 style="margin: 0.5rem 0 0.1rem; color:#FFDEB3;">Customer Support</h4>
+            <div class="cs-number" id="csNumberDisplay">+6283876048249</div>
+            <button class="copy-btn" data-copy="csNumberDisplay" style="background:#1f2a44; margin-top: 5px;"><i class="far fa-copy"></i> Salin Nomor CS</button>
+            <p class="small-note-cs"><i class="fas fa-clock"></i> Chat & Konfirmasi Pembayaran</p>
+        </div>
+
+        <!-- TELEGRAM RESMI : @rapzzyVip -->
+        <div class="telegram-card">
+            <i class="fab fa-telegram-plane" style="color:#26A5E4;"></i>
+            <h4 style="margin: 0.5rem 0 0.2rem; color:#FFDEB3;">Telegram Resmi</h4>
+            <div class="telegram-user" id="telegramUser">
+                <i class="fab fa-telegram"></i> @rapzzyVip
+            </div>
+            <a href="https://t.me/rapzzyVip" target="_blank" style="text-decoration: none;">
+                <button class="copy-btn" style="background: #0088cc40; margin-top: 8px; font-size:0.75rem;"><i class="fab fa-telegram"></i> Hubungi via Telegram</button>
+            </a>
+            <p class="small-note-cs">Fast response • Official channel</p>
+        </div>
+    </div>
+
+    <div class="attribution">
+        <i class="fas fa-lock"></i> RAPZZXY PAYMENT • Semua transaksi aman & terverifikasi
+    </div>
+</div>
+
+<div id="toastNotif" class="toast-custom">✨ Tersalin ke clipboard</div>
+
+<script>
+    (function() {
+        const toast = document.getElementById('toastNotif');
+        function showToastMessage(msg) {
+            if(!toast) return;
+            toast.textContent = msg || '✅ Berhasil disalin!';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if(toast.textContent !== '✨ Tersalin ke clipboard') toast.textContent = '✨ Tersalin ke clipboard';
+                }, 150);
+            }, 1900);
+        }
+
+        async function copyToClipboard(text, label = 'Nomor') {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToastMessage(`📋 ${label} : ${text} disalin`);
+                return true;
+            } catch(e) {
+                // fallback
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToastMessage(`📋 ${label} tersalin`);
+                return true;
+            }
+        }
+
+        // ambil semua tombol copy
+        const copyBtns = document.querySelectorAll('.copy-btn');
+        
+        // elements
+        const danaSpan = document.getElementById('danaNum');
+        const gopaySpan = document.getElementById('gopayNum');
+        const seabankSpan = document.getElementById('seabankNum');
+        const csSpan = document.getElementById('csNumberDisplay');
+        
+        // data bersih
+        const cleanNumber = (el, isCs = false) => {
+            if(!el) return '';
+            if(isCs) return '+6283876048249';
+            let txt = el.innerText.trim().replace(/\D/g, '');
+            return txt || '0812345678';
+        };
+        
+        // Event tombol copy
+        copyBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = btn.getAttribute('data-copy');
+                if(!targetId) return;
+                let value = '';
+                let label = '';
+                if(targetId === 'danaNum') {
+                    value = cleanNumber(danaSpan, false);
+                    label = 'No DANA';
+                } else if(targetId === 'gopayNum') {
+                    value = cleanNumber(gopaySpan, false);
+                    label = 'No GoPay';
+                } else if(targetId === 'seabankNum') {
+                    value = cleanNumber(seabankSpan, false);
+                    label = 'No SeaBank';
+                } else if(targetId === 'csNumberDisplay') {
+                    value = '+6283876048249';
+                    label = 'CS / Hotline';
+                } else if(targetId === 'telegramUser') {
+                    value = '@rapzzyVip';
+                    label = 'Telegram ID';
+                } else {
+                    return;
+                }
+                if(value) copyToClipboard(value, label);
+            });
+        });
+        
+        // tambahkan klik ke telegram user biar copy username
+        const teleUserSpan = document.getElementById('telegramUser');
+        if(teleUserSpan) {
+            teleUserSpan.style.cursor = 'pointer';
+            teleUserSpan.addEventListener('click', () => {
+                copyToClipboard('@rapzzyVip', 'Telegram username');
+            });
+        }
+        
+        // klik pada nomor cs, dana,dll
+        if(danaSpan) danaSpan.addEventListener('click', () => copyToClipboard(cleanNumber(danaSpan, false), 'No DANA'));
+        if(gopaySpan) gopaySpan.addEventListener('click', () => copyToClipboard(cleanNumber(gopaySpan, false), 'No GoPay'));
+        if(seabankSpan) seabankSpan.addEventListener('click', () => copyToClipboard(cleanNumber(seabankSpan, false), 'No SeaBank'));
+        if(csSpan) csSpan.addEventListener('click', () => copyToClipboard('+6283876048249', 'Customer Service'));
+        
+        // pastikan data sesuai permintaan: NOMOR DANA, GOPAY, SEABANK = 0812345678 & ATAS NAMA TESTING
+        const syncElement = (el, value) => { if(el && el.innerText !== value) el.innerText = value; };
+        syncElement(danaSpan, '0812345678');
+        syncElement(gopaySpan, '0812345678');
+        syncElement(seabankSpan, '0812345678');
+        if(csSpan) csSpan.innerText = '+6283876048249';
+        
+        // tambahkan elemen untuk telegram copy via tombol tambahan (karena mungkin tombol copy sebelumnya tidak mencakup tele)
+        // buatkan tombol copy manual untuk telegram jika user mau copy username
+        const teleCard = document.querySelector('.telegram-card');
+        if(teleCard && !document.querySelector('.copy-tele-btn')) {
+            const extraCopyBtn = document.createElement('button');
+            extraCopyBtn.className = 'copy-btn';
+            extraCopyBtn.setAttribute('data-copy', 'telegramUser');
+            extraCopyBtn.innerHTML = '<i class="far fa-copy"></i> Salin Username';
+            extraCopyBtn.style.marginTop = '6px';
+            extraCopyBtn.style.background = '#2a3b60';
+            const parentDiv = teleCard.querySelector('.telegram-user');
+            if(parentDiv && parentDiv.parentNode) {
+                parentDiv.insertAdjacentElement('afterend', extraCopyBtn);
+                extraCopyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyToClipboard('@rapzzyVip', 'Telegram ID');
+                });
+            }
+        }
+        
+        console.log('RAPZZXY PAYMENT | Elegant dengan logo asli & telegram @rapzzyVip');
+    })();
+</script>
+</body>
+</html>
